@@ -1,0 +1,18 @@
+name: facets
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - r-base=4.2.3
+  - bioconductor-facets=2.1.0
+  - r-data.table
+  - r-ggplot2
+  - r-argparse
+  - r-gridextra
+  - r-r.utils
+  - bioconductor-rsamtools
+  - python=3.9.18
+  - samtools>=1.16
+  - bcftools>=1.16
+  - tabix

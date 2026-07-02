@@ -1,0 +1,187 @@
+# ============================================================
+# WGD_Pipeline — 配置文件
+# ============================================================
+# 结构: 基因组版本 → 测序方法 → 软件 → 参数
+# 用法: snakemake --configfile config/config.yaml --cores 8 --use-conda
+
+mode: "targeted"              # targeted | wgs | wes
+genome: "hg19"                # hg19 | hg38（自动检测可覆盖）
+sample: ""                    # 单样本 ID（批量留空）
+outdir: "results"
+threads: 8
+latency_wait: 30
+gender: "XX"
+allelecounter: "/data/yuanwuzhou/Software/alleleCount/c/bin/alleleCounter"
+ref_base: "/data/yuanwuzhou/106.WGD_Pipeline/ref"
+
+# ========== hg19 ==========
+hg19:
+  fasta: "{ref_base}/hg19/genome.fa"
+  fasta_chr: "{ref_base}/hg19/genome.chr.fa"
+  dbsnp_vcf: "{ref_base}/hg19/dbsnp.vcf.gz"
+  dbsnp_vcf_chr: "{ref_base}/hg19/dbsnp.chr.vcf.gz"
+  sequenza_gc: "{ref_base}/hg19/sequenza.gc50Base.wig.gz"
+  sequenza_gc_chr: "{ref_base}/hg19/sequenza.gc50Base.chr.wig.gz"
+
+  targeted:
+    ascat:
+      ref_dir:  "{ref_base}/hg19/panel/ascat"
+      ref_dir_chr: "{ref_base}/hg19/panel/ascat/chr_prefix"
+      gc:       "{ref_base}/hg19/panel/ascat/GC.txt"
+      rt:       "{ref_base}/hg19/panel/ascat/RT.txt"
+      snp_bed:  "{ref_base}/hg19/panel/snp.bed"
+      snp_bed_chr: "{ref_base}/hg19/panel/snp.chr.bed"
+      penalty: 70
+      gamma: 1
+      minCounts: 50
+      min_base_qual: 20
+      min_map_qual: 35
+    facets:
+      snp_vcf:  "{ref_base}/hg19/panel/snp.vcf.gz"
+      snp_vcf_chr: "{ref_base}/hg19/panel/snp.chr.vcf.gz"
+      snp_bed:  "{ref_base}/hg19/panel/snp.bed"
+      snp_bed_chr: "{ref_base}/hg19/panel/snp.chr.bed"
+      depth:    "200 50000"
+      cval:     "25 150"
+      snp_nbhd: 150
+      proc_min_nhet: 15
+      emcncf_min_nhet: 15
+      afhet: 0.25
+    sequenza:
+      gc:       "{ref_base}/hg19/sequenza.gc50Base.wig.gz"
+      window:   50
+      gamma:    80
+      kmin:     10
+      min_depth: 200
+      prior: ""
+
+  wgs:
+    ascat:
+      ref_dir:  "{ref_base}/hg19/wgs/ascat"
+      ref_dir_chr:  "{ref_base}/hg19/wgs/ascat/chr_prefix"
+      gc:       "{ref_base}/hg19/wgs/ascat/GC.txt"
+      rt:       "{ref_base}/hg19/wgs/ascat/RT.txt"
+      penalty: 70
+      gamma: 1
+      minCounts: 1
+      min_base_qual: 20
+      min_map_qual: 35
+    facets:
+      snp_vcf:  "{ref_base}/hg19/dbsnp.vcf.gz"
+      snp_vcf_chr: "{ref_base}/hg19/dbsnp.chr.vcf.gz"
+      snp_bed:  ""
+      depth:    "10 5000"
+      cval:     "25 400"
+      snp_nbhd: 500
+      proc_min_nhet: 15
+      emcncf_min_nhet: 15
+      afhet: 0.25
+    sequenza:
+      gc:       "{ref_base}/hg19/sequenza.gc50Base.wig.gz"
+      window:   200
+      gamma:    80
+      kmin:     10
+      min_depth: 10
+      prior: ""
+
+  wes:
+    ascat:
+      ref_dir:  "{ref_base}/hg19/wes/ascat"
+      ref_dir_chr:  "{ref_base}/hg19/wes/ascat/chr_prefix"
+      gc:       "{ref_base}/hg19/wes/ascat/GC_G1000_hg19.txt"
+      rt:       "{ref_base}/hg19/wes/ascat/RT_G1000_hg19.txt"
+      penalty: 70
+      gamma: 1
+      minCounts: 10
+      min_base_qual: 20
+      min_map_qual: 35
+    facets:
+      snp_vcf:   "{ref_base}/hg19/dbsnp.vcf.gz"
+      snp_vcf_chr: "{ref_base}/hg19/dbsnp.chr.vcf.gz"
+      snp_bed:   "{ref_base}/hg19/wes/wes_target.bed"
+      snp_bed_chr: "{ref_base}/hg19/wes/wes_target.bed"
+      depth:     "20 1000"
+      cval:      "25 150"
+      snp_nbhd:  250
+      proc_min_nhet: 15
+      emcncf_min_nhet: 15
+      afhet: 0.25
+    sequenza:
+      gc:        "{ref_base}/hg19/sequenza.gc50Base.wig.gz"
+      target_bed: "{ref_base}/hg19/wes/wes_target.bed"
+      target_bed_chr: "{ref_base}/hg19/wes/wes_target.bed"
+      window:    50
+      gamma:     80
+      kmin:      10
+      min_depth: 20
+      prior: ""
+
+# ========== hg38 ==========
+hg38:
+  fasta: "{ref_base}/hg38/genome.no_chr.fa"      # 无chr前缀
+  fasta_chr: "{ref_base}/hg38/genome.chr.fa"     # 有chr前缀
+  sequenza_gc: "{ref_base}/hg38/hg38.gc50Base.wig.gz"
+  sequenza_gc_chr: "{ref_base}/hg38/hg38.gc50Base.chr.wig.gz"
+  dbsnp_vcf: "{ref_base}/hg38/dbsnp_hg38.no_chr.vcf.gz"
+  dbsnp_vcf_chr: "{ref_base}/hg38/dbsnp_hg38.vcf.gz"
+
+  wgs:
+    ascat:
+      ref_dir:  "{ref_base}/hg38/wgs/ascat"
+      ref_dir_chr:  "{ref_base}/hg38/wgs/ascat/chr_prefix"
+      gc:       "{ref_base}/hg38/wgs/ascat/GC_G1000_hg38.txt"
+      rt:       "{ref_base}/hg38/wgs/ascat/RT_G1000_hg38.txt"
+      penalty: 70
+      gamma: 1
+      minCounts: 1
+      min_base_qual: 20
+      min_map_qual: 35
+    facets:
+      snp_vcf:  "{ref_base}/hg38/dbsnp_hg38.no_chr.vcf.gz"
+      snp_vcf_chr: "{ref_base}/hg38/dbsnp_hg38.vcf.gz"
+      snp_bed:  ""
+      depth:    "10 5000"
+      cval:     "25 400"
+      snp_nbhd: 500
+      proc_min_nhet: 15
+      emcncf_min_nhet: 15
+      afhet: 0.25
+    sequenza:
+      gc:       "{ref_base}/hg38/hg38.gc50Base.wig.gz"
+      window:   200
+      gamma:    80
+      kmin:     10
+      min_depth: 10
+      prior: ""
+
+  wes:
+    ascat:
+      ref_dir:  "{ref_base}/hg38/wes/ascat"
+      ref_dir_chr:  "{ref_base}/hg38/wes/ascat/chr_prefix"
+      gc:       "{ref_base}/hg38/wes/ascat/GC_G1000_hg38.txt"
+      rt:       "{ref_base}/hg38/wes/ascat/RT_G1000_hg38.txt"
+      penalty: 70
+      gamma: 1
+      minCounts: 10
+      min_base_qual: 20
+      min_map_qual: 35
+    facets:
+      snp_vcf:   "{ref_base}/hg38/dbsnp_hg38.no_chr.vcf.gz"
+      snp_vcf_chr: "{ref_base}/hg38/dbsnp_hg38.vcf.gz"
+      snp_bed:   "{ref_base}/hg38/wes/wes_target.bed"
+      snp_bed_chr: "{ref_base}/hg38/wes/wes_target.bed"
+      depth:     "20 1000"
+      cval:      "25 150"
+      snp_nbhd:  250
+      proc_min_nhet: 15
+      emcncf_min_nhet: 15
+      afhet: 0.25
+    sequenza:
+      gc:        "{ref_base}/hg38/hg38.gc50Base.wig.gz"
+      target_bed: "{ref_base}/hg38/wes/wes_target.bed"
+      target_bed_chr: "{ref_base}/hg38/wes/wes_target.bed"
+      window:    50
+      gamma:     80
+      kmin:      10
+      min_depth: 20
+      prior: ""

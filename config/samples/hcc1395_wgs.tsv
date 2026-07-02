@@ -1,0 +1,37 @@
+# HCC1395 WGS 样本 — hg38
+# 来源: SEQC-II 参考样本, 6个测序中心 (7个平台组合)
+# 论文: 2024 Evaluation of somatic copy number variation detection by NGS
+# 肿瘤: HCC1395 (三阴性乳腺癌细胞系)
+# 正常: HCC1395BL (匹配B淋巴细胞)
+# 配对: 同中心 + 同重复编号
+# 测序中心:
+#   EA  = European Infrastructure for Translational Medicine (EATRIS)
+#   FD  = Fudan University (复旦大学)
+#   IL  = Illumina-HiSeq
+#   LL  = Loma Linda University
+#   NC  = National Cancer Institute (NCI)
+#   NS  = Illumina-NovaSeq
+#   NV  = Novartis
+# 数据路径: tests/data/hcc1395_wgs/
+sample_id	tumor_bam	normal_bam
+HCC1395_WGS_EA_1	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_EA_T_1.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_EA_N_1.bwa.dedup.bam
+HCC1395_WGS_FD_1	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_FD_T_1.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_FD_N_1.bwa.dedup.bam
+HCC1395_WGS_FD_2	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_FD_T_2.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_FD_N_2.bwa.dedup.bam
+HCC1395_WGS_FD_3	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_FD_T_3.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_FD_N_3.bwa.dedup.bam
+HCC1395_WGS_IL_1	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_IL_T_1.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_IL_N_1.bwa.dedup.bam
+HCC1395_WGS_IL_2	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_IL_T_2.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_IL_N_2.bwa.dedup.bam
+HCC1395_WGS_IL_3	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_IL_T_3.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_IL_N_3.bwa.dedup.bam
+HCC1395_WGS_LL_1	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_LL_T_1.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_LL_N_1.bwa.dedup.bam
+HCC1395_WGS_NC_1	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_NC_T_1.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_NC_N_1.bwa.dedup.bam
+HCC1395_WGS_NS_1	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_NS_T_1.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_NS_N_1.bwa.dedup.bam
+HCC1395_WGS_NS_2	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_NS_T_2.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_NS_N_2.bwa.dedup.bam
+HCC1395_WGS_NS_3	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_NS_T_3.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_NS_N_3.bwa.dedup.bam
+HCC1395_WGS_NS_4	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_NS_T_4.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_NS_N_4.bwa.dedup.bam
+HCC1395_WGS_NS_5	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_NS_T_5.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_NS_N_5.bwa.dedup.bam
+HCC1395_WGS_NS_6	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_NS_T_6.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_NS_N_6.bwa.dedup.bam
+HCC1395_WGS_NS_7	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_NS_T_7.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_NS_N_7.bwa.dedup.bam
+HCC1395_WGS_NS_8	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_NS_T_8.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_NS_N_8.bwa.dedup.bam
+HCC1395_WGS_NS_9	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_NS_T_9.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_NS_N_9.bwa.dedup.bam
+HCC1395_WGS_NV_1	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_NV_T_1.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_NV_N_1.bwa.dedup.bam
+HCC1395_WGS_NV_2	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_NV_T_2.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_NV_N_2.bwa.dedup.bam
+HCC1395_WGS_NV_3	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_NV_T_3.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wgs/WGS_NV_N_3.bwa.dedup.bam

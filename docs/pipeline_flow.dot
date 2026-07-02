@@ -1,0 +1,98 @@
+digraph WGD_Pipeline {
+    rankdir=TB;
+    node [shape=box, style="rounded, filled", fillcolor="#E8F0FE", fontname="Arial", fontsize=10];
+    edge [fontname="Arial", fontsize=9];
+
+    // ===== Input Layer =====
+    subgraph cluster_input {
+        label="输入数据";
+        style="dashed"; fillcolor="#FFF8E1";
+        BAM_T [label="肿瘤 BAM", fillcolor="#FFF8E1"];
+        BAM_N [label="正常 BAM", fillcolor="#FFF8E1"];
+        CONFIG [label=<<b>config.yaml</b><br/>mode=targeted/wgs/wes<br/>genome=hg19/hg38<br/>ref_base, threads, gender<br/>每个软件独立参数>, fillcolor="#FFF8E1"];
+    }
+
+    // ===== Pre-processing =====
+    subgraph cluster_prep {
+        label="预处理"; style="dashed"; fillcolor="#E8F5E9";
+        CHR_DET [label="染色体前缀检测\nsamtools view -H → 是否 chr1", fillcolor="#E8F5E9"];
+        CFG_SEL [label="参考文件自动匹配\ncfg_chr() 选 _chr 或无 chr 版\nref_dir, fasta, VCF, BED, GC", fillcolor="#E8F5E9"];
+        SAMPLE_DF [label="样本索引\nsample_sheet → sample_id\n→ tumor_bam + normal_bam", fillcolor="#E8F5E9"];
+    }
+
+    // ===== ASCAT =====
+    subgraph cluster_ascat {
+        label="ASCAT 3.1.0 — 等位基因特异性 CNV";
+        style="rounded"; fillcolor="#E3F2FD";
+        A1 [label="① ascat.prepareHTS\n— alleleCounter 计数（G1000 loci）\n— 生成 T/N LogR + BAF 文件\n— nthreads 并行", fillcolor="#E3F2FD"];
+        A2 [label="② ascat.loadData\n— 读取 LogR/BAF\n— 按 chr 分块", fillcolor="#E3F2FD"];
+        A3 [label="③ ascat.correctLogR\n— GC 含量校正\n— 复制时间校正", fillcolor="#E3F2FD"];
+        A4 [label="④ ascat.aspcf\n— PCF 分段算法\n— penalty 参数控制敏感度", fillcolor="#E3F2FD"];
+        A5 [label="⑤ ascat.runAscat\n— gamma 纯度/倍性拟合\n— 输出 segments + purity", fillcolor="#E3F2FD"];
+    }
+
+    // ===== FACETS =====
+    subgraph cluster_facets {
+        label="FACETS 0.6.2 — CNV + 纯度/倍性";
+        style="rounded"; fillcolor="#FFEBEE";
+        F1 [label="① snp-pileup（按 chr 并行）\n— VCF 中 SNP 位点的等位基因计数\n— 生成 pileup CSV", fillcolor="#FFEBEE"];
+        F2 [label="② preProcSample\n— 降噪、SNP 筛选\n— depth 范围过滤", fillcolor="#FFEBEE"];
+        F3 [label="③ procSample\n— cval 分段\n— min.nhet 杂合阈值", fillcolor="#FFEBEE"];
+        F4 [label="④ emcncf 拟合\n— EM 算法估纯度/倍性\n— 输出 cncf + segment", fillcolor="#FFEBEE"];
+    }
+
+    // ===== Sequenza =====
+    subgraph cluster_sequenza {
+        label="Sequenza 3.2.0 — CNV + 纯度/倍性";
+        style="rounded"; fillcolor="#F3E5F5";
+        S1 [label="① bam2seqz\n— samtools mpileup\n— GC 校正 wiggle\n— 按染色体并行", fillcolor="#F3E5F5"];
+        S2 [label="② seqz_bed_filter\n— bgzip + tabix\n— tabix -R BED 过滤区域", fillcolor="#F3E5F5"];
+        S3 [label="③ seqz_binning\n— 窗口 binning\n— window 大小控制", fillcolor="#F3E5F5"];
+        S4 [label="④ sequenza.extract\n— 提取等位基因频率\n— kmin gamma 参数", fillcolor="#F3E5F5"];
+        S5 [label="⑤ sequenza.fit\n— 贝叶斯拟合纯度/倍性\n— prior 先验概率", fillcolor="#F3E5F5"];
+    }
+
+    // ===== HRD =====
+    subgraph cluster_hrd {
+        label="HRD 评分 — scarHRD";
+        style="rounded"; fillcolor="#FFF3E0";
+        H1 [label="LOH ≥15Mb 计数\nTAI 端粒等位失衡\nLST 大片段迁移\n→ HRD = LOH+TAI+LST", fillcolor="#FFF3E0"];
+    }
+
+    // ===== WGD =====
+    subgraph cluster_wgd {
+        label="WGD 判定 — collect_results";
+        style="rounded"; fillcolor="#F1F8E9";
+        W1 [label="MCN ≥ 0.5 且 purity ≥ 2.5\n→ WGD = 1\n否则 WGD = 0", fillcolor="#F1F8E9"];
+    }
+
+    // ===== Edges =====
+    BAM_T -> CHR_DET; BAM_N -> CHR_DET;
+    CONFIG -> CFG_SEL;
+    CHR_DET -> CFG_SEL;
+    SAMPLE_DF -> A1; SAMPLE_DF -> F1; SAMPLE_DF -> S1;
+
+    BAM_T -> A1; BAM_N -> A1;
+    BAM_T -> F1; BAM_N -> F1;
+    BAM_T -> S1; BAM_N -> S1;
+
+    CFG_SEL -> A1 [label="ref_dir(gc/rt/snp_bed)"];
+    CFG_SEL -> F1 [label="snp_vcf/snp_bed"];
+    CFG_SEL -> S1 [label="fasta/gc_wiggle"];
+    CFG_SEL -> S2 [label="target_bed"];
+
+    A1 -> A2 -> A3 -> A4 -> A5 -> H1;
+    F1 -> F2 -> F3 -> F4 -> H1;
+    S1 -> S2 -> S3 -> S4 -> S5 -> H1;
+
+    H1 -> W1;
+
+    // ===== Config params =====
+    node [shape=note, fillcolor="#FFF9C4", fontsize=8];
+    NOTE1 [label=<<b>ASCAT 参数</b>:<br/>penalty, gamma, minCounts<br/>min_base_qual, min_map_qual>];
+    NOTE2 [label=<<b>FACETS 参数</b>:<br/>depth, cval, snp_nbhd<br/>proc/emcncf_min_nhet>];
+    NOTE3 [label=<<b>Sequenza 参数</b>:<br/>window, gamma, kmin<br/>min_depth, prior>];
+    A2 -> NOTE1 [style=dotted, arrowhead=none];
+    F2 -> NOTE2 [style=dotted, arrowhead=none];
+    S4 -> NOTE3 [style=dotted, arrowhead=none];
+}

@@ -1,0 +1,80 @@
+# ========== 参考基因组/大文件 ==========
+*.fa
+*.fa.fai
+*.fasta
+*.wig.gz
+*.mmi
+*.amb
+*.ann
+*.bwt
+*.pac
+*.sa
+
+# ========== BAM/CRAM/VCF 中间文件 ==========
+*.bam
+*.cram
+*.bai
+*.crai
+*.vcf.gz
+*.vcf.gz.tbi
+*.csv.gz
+*.seqz.gz
+*.seqz
+
+# ========== Snakemake 中间文件 ==========
+.snakemake/
+workflow/.snakemake/
+reports/
+
+# ========== 临时中间文件 ==========
+*alleleFrequencies_chr*.txt
+*.tmp
+
+# ========== AI/编辑器配置 ==========
+.claude/
+
+# ========== 参考文件（全部忽略，见 ref/SOURCE.md 下载方式） ==========
+# 包含 CRO 专有 BED 文件，严禁推送
+ref/
+
+# ========== 测试运行脚本（保留）但排除 test data 目录 ==========
+tests/data/
+!tests/data/run.sh
+
+# ========== 输出结果和日志 ==========
+results/
+logs/
+*.log
+*.out
+*.o
+*.e
+
+# ========== 测试数据（大文件，见 docs/test_data.md 下载方式） ==========
+tests/data/
+!tests/data/**/*.md
+
+# ========== Python/R 缓存 ==========
+__pycache__/
+*.pyc
+*.Rhistory
+*.RData
+.Rproj.user
+.Rapp.history
+
+# ========== 系统文件 ==========
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.~lock*
+
+# ========== 编辑器 ==========
+.ipynb_checkpoints/
+.idea/
+.vscode/
+
+# ========== 符号链接 ==========
+2025*.vcf.gz
+2025*.vcf.gz.tbi
+2025*.bed

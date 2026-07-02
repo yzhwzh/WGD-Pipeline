@@ -1,0 +1,14 @@
+name: sequenza
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - r-base=4.2.3
+  - bioconductor-sequenza=3.2.0
+  - sequenza-utils=2.2.0
+  - python=3.9.18
+  - samtools>=1.16
+  - bcftools>=1.16
+  - tabix
+  - pigz

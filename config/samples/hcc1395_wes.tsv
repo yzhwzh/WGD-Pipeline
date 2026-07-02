@@ -1,0 +1,28 @@
+# HCC1395 WES 样本 — hg38
+# 来源: SEQC-II 参考样本, 6个测序中心 (7个平台组合)
+# 论文: 2024 Evaluation of somatic copy number variation detection by NGS
+# 肿瘤: HCC1395 (三阴性乳腺癌细胞系)
+# 正常: HCC1395BL (匹配B淋巴细胞)
+# 配对: 同中心 + 同重复编号
+# 测序中心:
+#   EA  = European Infrastructure for Translational Medicine (EATRIS)
+#   FD  = Fudan University (复旦大学)
+#   IL  = Illumina-HiSeq
+#   LL  = Loma Linda University
+#   NC  = National Cancer Institute (NCI)
+#   NS  = 无 WES 数据
+#   NV  = Novartis
+# 数据路径: tests/data/hcc1395_wes/
+sample_id	tumor_bam	normal_bam
+HCC1395_WES_EA_1	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wes/WES_EA_T_1.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wes/WES_EA_N_1.bwa.dedup.bam
+HCC1395_WES_FD_1	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wes/WES_FD_T_1.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wes/WES_FD_N_1.bwa.dedup.bam
+HCC1395_WES_FD_2	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wes/WES_FD_T_2.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wes/WES_FD_N_2.bwa.dedup.bam
+HCC1395_WES_FD_3	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wes/WES_FD_T_3.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wes/WES_FD_N_3.bwa.dedup.bam
+HCC1395_WES_IL_1	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wes/WES_IL_T_1.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wes/WES_IL_N_1.bwa.dedup.bam
+HCC1395_WES_IL_2	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wes/WES_IL_T_2.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wes/WES_IL_N_2.bwa.dedup.bam
+HCC1395_WES_IL_3	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wes/WES_IL_T_3.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wes/WES_IL_N_3.bwa.dedup.bam
+HCC1395_WES_LL_1	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wes/WES_LL_T_1.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wes/WES_LL_N_1.bwa.dedup.bam
+HCC1395_WES_NC_1	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wes/WES_NC_T_1.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wes/WES_NC_N_1.bwa.dedup.bam
+HCC1395_WES_NV_1	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wes/WES_NV_T_1.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wes/WES_NV_N_1.bwa.dedup.bam
+HCC1395_WES_NV_2	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wes/WES_NV_T_2.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wes/WES_NV_N_2.bwa.dedup.bam
+HCC1395_WES_NV_3	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wes/WES_NV_T_3.bwa.dedup.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/hcc1395_wes/WES_NV_N_3.bwa.dedup.bam

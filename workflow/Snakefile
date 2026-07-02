@@ -1,0 +1,89 @@
+"""
+WGD_Pipeline — Snakemake 主入口
+=================================
+并行运行 ASCAT / FACETS / Sequenza → scarHRD → collect_results
+
+用法:
+  单样本:  snakemake --cores 8 --use-conda --configfile config/config.yaml --config sample=RS25051
+  批量:     snakemake --cores 8 --use-conda (从 samples.tsv 读取)
+"""
+
+import os, subprocess, pandas as pd, time
+
+configfile: "config/config.yaml"
+START_TIME = time.time()
+
+mode   = config.get("mode", "targeted")
+genome = config.get("genome", "hg19")
+outdir = config.get("outdir", "results")
+ref_base = config.get("ref_base", "")
+
+# ========== 配置查找函数 ==========
+def resolve(v):
+    """替换 {ref_base} 模板"""
+    if isinstance(v, str) and "{ref_base}" in v:
+        return v.replace("{ref_base}", ref_base)
+    return v
+
+def cfg(tool, key):
+    """按 genome → mode → tool → key 逐级查找"""
+    for scope in [config[genome][mode].get(tool, {}),
+                  config[genome].get(mode, {}),
+                  config.get(genome, {}),
+                  config]:
+        if key in scope:
+            return resolve(scope[key])
+    return ""
+
+def cfg_chr(tool, key, has_chr):
+    """获取配置值，BAM 有 chr 前缀时自动选 _chr 版本"""
+    if has_chr:
+        chr_val = cfg(tool, key + "_chr")
+        if chr_val:
+            return chr_val
+    return cfg(tool, key)
+
+# ========== 读取样本 ==========
+sample_sheet = config.get("sample_sheet", "config/samples.tsv")
+samples_df = (pd.read_csv(sample_sheet, sep="\t", comment="#")
+              if os.path.exists(sample_sheet)
+              else pd.DataFrame(columns=["sample_id", "tumor_bam", "normal_bam"]))
+
+samples = []
+single_sample = config.get("sample", "")
+if single_sample:
+    row = samples_df[samples_df["sample_id"] == single_sample]
+    samples = [row.iloc[0].to_dict()] if len(row) > 0 else [
+        {"sample_id": single_sample,
+         "tumor_bam": config.get("tumor_bam", ""),
+         "normal_bam": config.get("normal_bam", "")}]
+else:
+    samples = [row.to_dict() for _, row in samples_df.iterrows()]
+if not samples:
+    raise ValueError("未指定样本。用 --config sample=ID 或添加 samples.tsv。")
+
+# ========== 染色体格式自动检测 ==========
+def detect_chr_prefix(bam_path):
+    """检测 BAM 是否使用 chr1/chr2 命名（有 chr 前缀）"""
+    if not bam_path or not os.path.exists(bam_path): return False
+    r = subprocess.run(
+        f"samtools view -H {bam_path} | grep -m1 '^@SQ' | sed 's/.*SN:\\([^[:space:]]*\\).*/\\1/'",
+        shell=True, capture_output=True, text=True)
+    return r.stdout.strip().startswith("chr")
+
+for s in samples:
+    s["has_chr_prefix"] = detect_chr_prefix(s.get("tumor_bam", ""))
+    s["chroms"] = [f"chr{i}" for i in range(1,23)] if s["has_chr_prefix"] else [str(i) for i in range(1,23)]
+
+# ========== 汇总目标 ==========
+summary_files = [os.path.join(outdir, f"{s['sample_id']}_summary.txt") for s in samples]
+
+rule all:
+    input: summary_files
+
+# ========== 规则模块 ==========
+include: "rules/ascat.smk"
+include: "rules/facets.smk"
+include: "rules/sequenza.smk"
+include: "rules/scarHRD.smk"
+include: "rules/report.smk"

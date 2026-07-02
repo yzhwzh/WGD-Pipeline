@@ -1,0 +1,2 @@
+sample_id	tumor_bam	normal_bam
+RS25051380FFP	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/test_single/RS25051380FFP.Tumor.sort.bam	/data/yuanwuzhou/106.WGD_Pipeline/tests/data/test_single/RS25051380FFP.Normal.sort.bam
